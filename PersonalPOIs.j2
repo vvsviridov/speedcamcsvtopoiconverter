@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<gpx:gpx creator="" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gpx="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:gpxd="http://www.daimler.com/DaimlerGPXExtensions/V2.7.2">
+{%- for row in rows %}
+	<gpx:wpt lat="{{ row.Y }}" lon="{{ row.X }}">
+		<gpx:name>{{ row.NAME }}@{{ row.SPEED }}</gpx:name>
+		<gpx:extensions>
+			<gpxd:WptExtension>
+				<gpxd:WptIconId IconId="16"/>
+				<gpxd:POICategory Cat="{{ row.NAME }}"/>
+				<gpxd:Activity Active="true" Level="warning" Unit="second" Value="20"/>
+				<gpxd:Presentation ShowOnMap="true"/>
+				<gpxd:Address ISO="" Country="" State="" City="" CityCenter="" Street="" Street2="" HouseNo="" ZIP=""/>
+				<gpxd:Phone Default=""/>
+			</gpxd:WptExtension>
+		</gpx:extensions>
+	</gpx:wpt>
+{%- endfor -%}
+</gpx:gpx>
